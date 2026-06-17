@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Andrés González Martín — 3D Artist, Environment Artist, VFX Artist & Audiovisual Creator based in Spain." />
+  <title>Andrés González Martín — 3D & VFX Artist</title>
+
+  <!-- Google Fonts: Barlow Condensed (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================================================
+       DESIGN TOKENS
+    ================================================================ */
+    :root {
+      --bg:           #07080C;
+      --bg-2:         #0B0D14;
+      --bg-card:      #0E1018;
+      --bg-card-h:    #12151F;
+      --blue:         #2563EB;
+      --blue-dim:     rgba(37,99,235,0.12);
+      --blue-glow:    rgba(37,99,235,0.35);
+      --violet:       #8B5CF6;
+      --violet-dim:   rgba(139,92,246,0.12);
+      --violet-glow:  rgba(139,92,246,0.3);
+      --grad:         linear-gradient(135deg, #2563EB 0%, #8B5CF6 100%);
+      --text:         #F0F0F8;
+      --text-mid:     #9498B0;
+      --text-dim:     #4A4F6A;
+      --border:       rgba(255,255,255,0.06);
+      --border-b:     rgba(37,99,235,0.25);
+      --border-v:     rgba(139,92,246,0.25);
+      --radius:       10px;
+      --font-disp:    'Barlow Condensed', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --ease:         cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ================================================================
+       BASE
+    ================================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      cursor: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--blue); color: #fff; }
+
+    /* ================================================================
+       CUSTOM CURSOR
+    ================================================================ */
+    #cur-dot {
+      position: fixed; width: 8px; height: 8px;
+      background: var(--blue); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: width .25s, height .25s, background .25s;
+      mix-blend-mode: screen;
+    }
+    #cur-ring {
+      position: fixed; width: 32px; height: 32px;
+      border: 1.5px solid rgba(37,99,235,0.5);
+      border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+    }
+    .hoverable:hover ~ #cur-dot,
+    a:hover ~ #cur-dot,
+    button:hover ~ #cur-dot { width: 16px; height: 16px; background: var(--violet); }
+
+    /* ================================================================
+       NAVBAR
+    ================================================================ */
+    #nav {
+      position: fixed; inset: 0 0 auto 0;
+      z-index: 800;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 64px;
+      background: rgba(7,8,12,0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background .4s;
+    }
+    #nav.scrolled { background: rgba(7,8,12,0.96); }
+
+    .nav-logo {
+      font-family: var(--font-disp);
+      font-size: 1.15rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .nav-logo .dot { color: var(--blue); }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-disp);
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-mid);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cv {
+      font-family: var(--font-disp);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: .48rem 1.2rem;
+      border: 1px solid var(--border-b);
+      border-radius: 4px;
+      color: var(--blue);
+      background: var(--blue-dim);
+      transition: background .2s, box-shadow .2s;
+      cursor: none;
+    }
+    .nav-cv:hover {
+      background: rgba(37,99,235,0.22);
+      box-shadow: 0 0 16px var(--blue-glow);
+    }
+
+    /* Mobile burger */
+    .burger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: none; padding: 4px;
+    }
+    .burger span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--text); border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile nav overlay */
+    #mobile-nav {
+      position: fixed; inset: 64px 0 0 0; z-index: 799;
+      background: rgba(7,8,12,0.98);
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2.4rem;
+    }
+    #mobile-nav.open { display: flex; }
+    #mobile-nav a {
+      font-family: var(--font-disp);
+      font-size: 2rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-mid);
+      transition: color .2s;
+    }
+    #mobile-nav a:hover { color: var(--text); }
+
+    /* ================================================================
+       HERO
+    ================================================================ */
+    #hero {
+      position: relative; min-height: 100svh;
+      display: flex; align-items: flex-end;
+      padding: 0 5% 5rem;
+      overflow: hidden;
+    }
+
+    /* — Scanlines overlay (firma visual: viewport HUD) — */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0, transparent 2px,
+        rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px
+      );
+    }
+
+    /* Gradient vignette */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        linear-gradient(to top, var(--bg) 0%, rgba(7,8,12,0.5) 40%, transparent 70%),
+        radial-gradient(ellipse 80% 70% at 50% 50%, rgba(37,99,235,0.05) 0%, transparent 70%);
+    }
+
+    /* Background image — swap with your render */
+    #hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      /* ── EDIT: Descomenta y pon tu imagen de hero ──
+         background-image: url('hero-bg.jpg');          */
+      background: linear-gradient(135deg, #07080C 0%, #0D1020 50%, #08060F 100%);
+      background-size: cover; background-position: center;
+    }
+    /* Particle canvas */
+    #hero-canvas { position: absolute; inset: 0; z-index: 0; }
+
+    /* HUD decorations — unique signature element */
+    .hud {
+      position: absolute; z-index: 3; pointer-events: none;
+      font-family: 'Courier New', monospace;
+      font-size: 0.62rem; letter-spacing: 0.08em;
+      color: rgba(37,99,235,0.45);
+      line-height: 1.7;
+    }
+    .hud-tl { top: 80px; left: 5%; }
+    .hud-tr { top: 80px; right: 5%; text-align: right; }
+    .hud-br { bottom: 5rem; right: 5%; text-align: right; }
+
+    .hud-corner {
+      position: absolute; z-index: 3; pointer-events: none;
+      width: 20px; height: 20px;
+      border-color: rgba(37,99,235,0.35);
+      border-style: solid;
+    }
+    .hud-corner.tl { top: 72px; left: calc(5% - 6px); border-width: 1px 0 0 1px; }
+    .hud-corner.tr { top: 72px; right: calc(5% - 6px); border-width: 1px 1px 0 0; }
+    .hud-corner.bl { bottom: calc(5rem - 6px); left: calc(5% - 6px); border-width: 0 0 1px 1px; }
+    .hud-corner.br { bottom: calc(5rem - 6px); right: calc(5% - 6px); border-width: 0 1px 1px 0; }
+
+    /* Hero content */
+    .hero-inner { position: relative; z-index: 4; max-width: 1100px; }
+
+    .hero-eyebrow {
+      font-family: var(--font-disp);
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 32px; height: 1px; background: var(--blue);
+    }
+
+    .hero-name {
+      font-family: var(--font-disp);
+      font-size: clamp(3.5rem, 10vw, 9.5rem);
+      font-weight: 800; line-height: .92;
+      letter-spacing: -0.01em; text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: .6rem;
+    }
+    .hero-name .accent { color: transparent; -webkit-text-stroke: 1px var(--blue); }
+
+    .hero-titles {
+      font-family: var(--font-disp);
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 300; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-bottom: 2.2rem;
+      min-height: 2em;
+    }
+    .hero-titles .typed-cursor {
+      color: var(--blue); animation: blink .75s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      font-family: var(--font-disp);
+      font-size: .82rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: .9rem 2.2rem;
+      background: var(--grad);
+      color: #fff; border-radius: 4px;
+      transition: box-shadow .3s, transform .2s;
+      cursor: none;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 28px var(--blue-glow), 0 0 60px var(--violet-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      font-family: var(--font-disp);
+      font-size: .82rem; font-weight: 500;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: .9rem 2.2rem;
+      border: 1px solid var(--border-b); border-radius: 4px;
+      color: var(--text); background: transparent;
+      transition: background .2s, border-color .2s;
+      cursor: none;
+    }
+    .btn-ghost:hover { background: var(--blue-dim); border-color: var(--blue); }
+
+    /* Scroll indicator */
+    .scroll-cue {
+      position: absolute; bottom: 2rem; left: 50%; z-index: 4;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      font-family: var(--font-disp);
+      font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .scroll-cue svg { animation: bob 1.8s ease-in-out infinite; }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+    /* ================================================================
+       SECTION BASE
+    ================================================================ */
+    section { padding: 7rem 5%; }
+    section:nth-child(even) { background: var(--bg-2); }
+
+    .sec-label {
+      font-family: var(--font-disp);
+      font-size: .72rem; font-weight: 500;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: .8rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .sec-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--border-b), transparent);
+      max-width: 160px;
+    }
+
+    .sec-title {
+      font-family: var(--font-disp);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700; line-height: 1.05;
+      letter-spacing: -.01em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .sec-sub {
+      color: var(--text-mid); max-width: 580px;
+      font-size: .95rem; line-height: 1.8;
+    }
+
+    /* Reveal on scroll */
+    .rv {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s var(--ease), transform .65s var(--ease);
+    }
+    .rv.in { opacity: 1; transform: translateY(0); }
+    .rv-d1 { transition-delay: .08s; }
+    .rv-d2 { transition-delay: .16s; }
+    .rv-d3 { transition-delay: .24s; }
+    .rv-d4 { transition-delay: .32s; }
+    .rv-d5 { transition-delay: .40s; }
+    .rv-d6 { transition-delay: .48s; }
+
+    /* ================================================================
+       ABOUT
+    ================================================================ */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.5fr;
+      gap: 5rem; align-items: start; margin-top: 3.5rem;
+    }
+    .about-img {
+      position: sticky; top: 90px;
+    }
+    .about-img-frame {
+      position: relative; border-radius: var(--radius);
+      /* Gradient border */
+      padding: 1px;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+    }
+    .about-img-inner {
+      border-radius: calc(var(--radius) - 1px);
+      aspect-ratio: 3/4;
+      background: var(--bg-card);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .8rem; color: var(--text-dim); font-size: .82rem;
+      overflow: hidden;
+    }
+    /* ── EDIT: Descomenta para poner tu foto ──
+    .about-img-inner img { width:100%; height:100%; object-fit:cover; } */
+    .about-img-inner svg { opacity: .3; }
+
+    .about-badge {
+      position: absolute; bottom: -1rem; right: -1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-b);
+      border-radius: 8px; padding: .8rem 1.2rem;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 8px #22C55E;
+      animation: pulse-green 2s ease-in-out infinite;
+    }
+    @keyframes pulse-green {
+      0%,100%{box-shadow:0 0 6px #22C55E} 50%{box-shadow:0 0 16px #22C55E}
+    }
+    .badge-text { font-size: .78rem; color: var(--text-mid); }
+    .badge-text strong { display: block; color: var(--text); font-size: .84rem; }
+
+    .about-text h3 {
+      font-family: var(--font-disp);
+      font-size: 1.7rem; font-weight: 600;
+      letter-spacing: -.01em; text-transform: uppercase;
+      margin-bottom: 1.2rem; line-height: 1.2;
+    }
+    .about-text p { color: var(--text-mid); margin-bottom: 1rem; line-height: 1.8; }
+
+    .about-facts {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1rem; margin: 2.5rem 0;
+    }
+    .fact {
+      padding: 1.1rem; text-align: center;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color .25s;
+    }
+    .fact:hover { border-color: var(--border-b); }
+    .fact-num {
+      font-family: var(--font-disp);
+      font-size: 2.2rem; font-weight: 700;
+      background: var(--grad); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1; display: block;
+    }
+    .fact-lbl { font-size: .72rem; color: var(--text-dim); margin-top: .3rem; letter-spacing: .05em; }
+
+    /* ================================================================
+       SHOWREEL
+    ================================================================ */
+    #showreel { background: var(--bg); }
+    .reel-head { text-align: center; margin-bottom: 3rem; }
+    .reel-head .sec-label { justify-content: center; }
+    .reel-head .sec-label::after { display: none; }
+
+    .video-shell {
+      position: relative; padding-top: 56.25%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 0 1px var(--border-b), 0 24px 80px rgba(0,0,0,.7);
+      max-width: 1000px; margin: 0 auto;
+      background: #000;
+    }
+    .video-shell iframe {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; border: none;
+    }
+    /* Placeholder shown when no iframe is added */
+    .video-ph {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1.2rem;
+      background: var(--bg-card);
+      color: var(--text-dim);
+    }
+    .play-ring {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-b);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .video-ph:hover .play-ring {
+      border-color: var(--blue);
+      box-shadow: 0 0 24px var(--blue-glow);
+    }
+    .play-ring svg { margin-left: 5px; }
+    .video-ph p { font-size: .82rem; letter-spacing: .06em; }
+
+    /* ================================================================
+       PORTFOLIO
+    ================================================================ */
+    #portfolio { background: var(--bg-2); }
+    .port-head { margin-bottom: 3rem; }
+
+    .port-filter {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-top: 2rem; margin-bottom: 3rem;
+    }
+    .filter-btn {
+      font-family: var(--font-disp);
+      font-size: .7rem; font-weight: 500;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: .4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: transparent; color: var(--text-mid);
+      transition: all .2s; cursor: none;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--border-b);
+      color: var(--blue);
+      background: var(--blue-dim);
+    }
+
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .port-card {
+      border-radius: var(--radius); overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s;
+      cursor: none;
+    }
+    .port-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px var(--border-b);
+      border-color: var(--border-b);
+    }
+    .port-img {
+      aspect-ratio: 16/9; overflow: hidden;
+      background: var(--bg); position: relative;
+    }
+    .port-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s var(--ease), filter .4s;
+      filter: brightness(.85);
+    }
+    .port-card:hover .port-img img { transform: scale(1.06); filter: brightness(1); }
+    .port-img-ph {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .5rem;
+      background: linear-gradient(135deg, var(--bg-card), var(--bg));
+      color: var(--text-dim); font-size: .75rem; letter-spacing: .08em;
+    }
+    .port-img-ph svg { opacity: .25; }
+
+    /* Category badge on image */
+    .port-cat {
+      position: absolute; top: .9rem; left: .9rem;
+      font-family: var(--font-disp);
+      font-size: .62rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: .25rem .7rem;
+      background: rgba(7,8,12,0.85);
+      border: 1px solid var(--border-b);
+      border-radius: 3px; color: var(--blue);
+      backdrop-filter: blur(8px);
+    }
+
+    .port-body { padding: 1.3rem 1.5rem 1.6rem; }
+    .port-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .8rem; }
+    .tag {
+      font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
+      padding: .18rem .6rem;
+      background: var(--violet-dim); color: var(--violet);
+      border: 1px solid var(--border-v);
+      border-radius: 3px;
+    }
+    .port-title {
+      font-family: var(--font-disp);
+      font-size: 1.15rem; font-weight: 600;
+      letter-spacing: .02em; text-transform: uppercase;
+      margin-bottom: .4rem;
+    }
+    .port-desc { font-size: .82rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* ================================================================
+       EXPERIENCE
+    ================================================================ */
+    #experience { background: var(--bg); }
+    .exp-wrap { margin-top: 3.5rem; max-width: 780px; }
+    .exp-item {
+      display: grid; grid-template-columns: 180px 1fr;
+      gap: 1.5rem; padding: 2rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: 1px solid var(--border); }
+    .exp-meta {}
+    .exp-period {
+      font-family: var(--font-disp);
+      font-size: .75rem; font-weight: 500;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: .3rem;
+    }
+    .exp-co {
+      font-size: .82rem; color: var(--text-mid);
+    }
+    .exp-role {
+      font-family: var(--font-disp);
+      font-size: 1.1rem; font-weight: 600;
+      letter-spacing: .02em; text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+    .exp-desc { font-size: .85rem; color: var(--text-mid); line-height: 1.75; }
+    .exp-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .8rem; }
+    .chip {
+      font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
+      padding: .2rem .65rem;
+      background: var(--blue-dim); color: var(--blue);
+      border: 1px solid var(--border-b); border-radius: 3px;
+    }
+
+    /* ================================================================
+       EDUCATION
+    ================================================================ */
+    #education { background: var(--bg-2); }
+    .edu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem; margin-top: 3.5rem;
+    }
+    .edu-card {
+      padding: 1.8rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color .3s, background .3s, transform .3s;
+    }
+    .edu-card:hover {
+      border-color: var(--border-v);
+      background: var(--bg-card-h);
+      transform: translateY(-4px);
+    }
+    .edu-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--violet-dim); border: 1px solid var(--border-v);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.3rem;
+    }
+    .edu-degree {
+      font-family: var(--font-disp);
+      font-size: .7rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--violet); margin-bottom: .5rem;
+    }
+    .edu-program {
+      font-family: var(--font-disp);
+      font-size: 1rem; font-weight: 600;
+      letter-spacing: .02em; text-transform: uppercase;
+      line-height: 1.3; margin-bottom: .5rem;
+    }
+    .edu-school { font-size: .82rem; color: var(--text-mid); }
+
+    /* ================================================================
+       SKILLS
+    ================================================================ */
+    #skills { background: var(--bg); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1rem 4rem; margin-top: 3.5rem;
+    }
+    .skill-row { margin-bottom: .4rem; }
+    .skill-head {
+      display: flex; justify-content: space-between;
+      margin-bottom: .5rem;
+    }
+    .skill-name {
+      font-family: var(--font-disp);
+      font-size: .82rem; font-weight: 500;
+      letter-spacing: .06em; text-transform: uppercase;
+      color: var(--text);
+    }
+    .skill-pct {
+      font-family: 'Courier New', monospace;
+      font-size: .72rem; color: var(--text-dim);
+    }
+    .skill-track {
+      height: 3px; background: var(--border);
+      border-radius: 2px; overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: var(--grad);
+      border-radius: 2px;
+      width: 0;
+      transition: width 1.2s var(--ease);
+    }
+
+    /* ── EDIT: Ajusta el porcentaje de cada skill ── */
+    /* Los porcentajes se setean como atributos data-pct en el HTML */
+
+    /* ================================================================
+       CONTACT
+    ================================================================ */
+    #contact { background: var(--bg-2); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: start; margin-top: 3.5rem;
+    }
+    .contact-info h3 {
+      font-family: var(--font-disp);
+      font-size: 1.6rem; font-weight: 600;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .contact-info p { color: var(--text-mid); margin-bottom: 1.5rem; line-height: 1.8; }
+
+    .contact-items { display: flex; flex-direction: column; gap: .9rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .9rem 1.2rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color .25s, background .25s;
+    }
+    .contact-item:hover { border-color: var(--border-b); background: var(--bg-card-h); }
+    .contact-item svg { color: var(--blue); flex-shrink: 0; }
+    .contact-item-text { font-size: .88rem; }
+    .contact-item-label { font-size: .65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* Social links */
+    .social-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: .8rem; margin-top: 2rem;
+    }
+    .social-card {
+      display: flex; align-items: center; gap: .8rem;
+      padding: 1rem 1.2rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color .25s, background .25s, transform .25s;
+      cursor: none;
+    }
+    .social-card:hover {
+      border-color: var(--border-v);
+      background: var(--violet-dim);
+      transform: translateY(-3px);
+    }
+    .social-ico {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--violet-dim); border: 1px solid var(--border-v);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .social-ico svg { width: 16px; height: 16px; color: var(--violet); }
+    .social-name { font-family: var(--font-disp); font-size: .84rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    .social-handle { font-size: .7rem; color: var(--text-dim); }
+
+    /* CTA download */
+    .contact-cta { margin-top: 2rem; }
+    .contact-cta .btn-primary { display: inline-flex; align-items: center; gap: .6rem; }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    footer {
+      padding: 1.5rem 5%;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .72rem; color: var(--text-dim);
+      flex-wrap: wrap; gap: .8rem;
+    }
+    footer .grad-text {
+      font-family: var(--font-disp);
+      font-weight: 600; font-size: .78rem;
+      background: var(--grad); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    /* ================================================================
+       RESPONSIVE
+    ================================================================ */
+    @media (max-width: 960px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img   { position: static; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-grid   { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: .5rem; }
+      .exp-period { margin-bottom: .2rem; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cv { display: none; }
+      .burger { display: flex; }
+      .about-facts { grid-template-columns: 1fr 1fr; }
+      .port-grid { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: 1fr; }
+      .hud-tl, .hud-tr, .hud-br { display: none; }
+      section { padding: 5rem 5%; }
+    }
+    @media (max-width: 480px) {
+      .about-facts { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-ghost { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
+
+  <!-- ================================================================
+       NAVBAR
+  ================================================================ -->
+  <nav id="nav">
+    <div class="nav-logo">AG<span class="dot">.</span>M</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#showreel">Showreel</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <!-- ── EDIT: Cambia href por la ruta a tu PDF de CV ── -->
+    <a href="cv-andres-gonzalez.pdf" download class="nav-cv">Download CV</a>
+    <button class="burger" id="burger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav -->
+  <div id="mobile-nav">
+    <a href="#about"       onclick="closeMob()">About</a>
+    <a href="#showreel"    onclick="closeMob()">Showreel</a>
+    <a href="#portfolio"   onclick="closeMob()">Portfolio</a>
+    <a href="#experience"  onclick="closeMob()">Experience</a>
+    <a href="#skills"      onclick="closeMob()">Skills</a>
+    <a href="#contact"     onclick="closeMob()">Contact</a>
+  </div>
+
+  <!-- ================================================================
+       HERO
+  ================================================================ -->
+  <section id="hero">
+    <div id="hero-bg"></div>
+    <canvas id="hero-canvas"></canvas>
+
+    <!-- HUD decoration (Unreal Engine viewport aesthetic) -->
+    <div class="hud hud-tl">
+      VIEWPORT_CAM_01<br>
+      LOC  37.1773° N  3.5986° W<br>
+      RES  1920 × 1080 | 60 FPS<br>
+      MODE CINEMATIC
+    </div>
+    <div class="hud hud-tr">
+      ANDRÉS GONZÁLEZ MARTÍN<br>
+      STATUS  AVAILABLE FOR HIRE<br>
+      BASE  GRANADA · ESPAÑA<br>
+      <span id="hud-time">FRAME 0000</span>
+    </div>
+    <div class="hud hud-br">
+      PORTFOLIO v2024.1<br>
+      3D · VFX · CGI · XR
+    </div>
+
+    <!-- HUD corner brackets -->
+    <div class="hud-corner tl"></div>
+    <div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div>
+    <div class="hud-corner br"></div>
+
+    <div class="hero-inner">
+      <p class="hero-eyebrow rv">3D Artist · Environment · VFX · Audiovisual</p>
+
+      <h1 class="hero-name rv rv-d1">
+        ANDRÉS<br>
+        <span class="accent">GONZÁLEZ</span>
+      </h1>
+
+      <p class="hero-titles rv rv-d2" id="typed-out"></p>
+
+      <div class="hero-btns rv rv-d3">
+        <a href="#portfolio" class="btn-primary">View Portfolio</a>
+        <!-- ── EDIT: Cambia href por tu PDF ── -->
+        <a href="cv-andres-gonzalez.pdf" download class="btn-ghost">Download CV</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
+        <path d="M7 1v14M1 13l6 6 6-6" stroke="rgba(37,99,235,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       ABOUT
+  ================================================================ -->
+  <section id="about">
+    <p class="sec-label rv">Sobre mí</p>
+
+    <div class="about-grid">
+
+      <!-- ── EDIT: Descomenta <img> y elimina el placeholder para añadir tu foto ── -->
+      <div class="about-img rv rv-d1">
+        <div class="about-img-frame">
+          <div class="about-img-inner">
+            <!-- <img src="foto-perfil.jpg" alt="Andrés González Martín"> -->
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="18" r="9" stroke="#2563EB" stroke-width="1.5"/>
+              <path d="M6 42c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span style="font-size:.75rem;letter-spacing:.08em;">Tu foto aquí</span>
+          </div>
+        </div>
+        <div class="about-badge">
+          <div class="badge-dot"></div>
+          <div class="badge-text">
+            <strong>Disponible</strong>
+            para proyectos
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <h3 class="rv rv-d2">Construyo mundos,<br>animo realidades.</h3>
+        <p class="rv rv-d3">
+          Soy Andrés González Martín, artista 3D y creador audiovisual con sede en España. Me especializo en la creación de entornos inmersivos, animación y contenido para realidad virtual, con una sólida base técnica tanto en producción 3D como en producción audiovisual.
+        </p>
+        <p class="rv rv-d4">
+          Mi trayectoria combina el rigor técnico del modelado y los efectos visuales con la sensibilidad narrativa de la producción cinematográfica. He participado en más de 100 videoclips y proyectos audiovisuales para redes sociales, publicidad y entretenimiento, trabajando como cámara, iluminador, editor y director de VFX.
+        </p>
+        <p class="rv rv-d5">
+          Actualmente enfocado en oportunidades en estudios de videojuegos, VFX, CGI y realidad virtual, donde pueda aportar mi experiencia en Unreal Engine, Blender, Houdini y producción audiovisual de alto nivel.
+        </p>
+
+        <div class="about-facts">
+          <div class="fact rv rv-d3">
+            <span class="fact-num">100+</span>
+            <span class="fact-lbl">Proyectos audiovisuales</span>
+          </div>
+          <div class="fact rv rv-d4">
+            <span class="fact-num">4+</span>
+            <span class="fact-lbl">Años de experiencia</span>
+          </div>
+          <div class="fact rv rv-d5">
+            <span class="fact-num">3</span>
+            <span class="fact-lbl">Títulos especializados</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SHOWREEL
+       ── EDIT: Sustituye el placeholder por tu iframe de YouTube/Vimeo
+       YouTube: src="https://www.youtube.com/embed/TU_VIDEO_ID"
+       Vimeo:   src="https://player.vimeo.com/video/TU_VIDEO_ID"
+  ================================================================ -->
+  <section id="showreel">
+    <div class="reel-head">
+      <p class="sec-label rv">Showreel</p>
+      <h2 class="sec-title rv rv-d1">2024 Demo Reel</h2>
+      <p class="sec-sub rv rv-d2" style="margin:0 auto;">
+        Una selección de mis mejores trabajos en 3D, VFX, entornos y producción audiovisual.
+      </p>
+    </div>
+    <div class="video-shell rv rv-d2">
+      <!-- ── EDIT: Descomenta el iframe con tu enlace y borra el .video-ph ──
+      <iframe
+        src="https://www.youtube.com/embed/TU_VIDEO_ID?rel=0&modestbranding=1"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen title="Showreel Andrés González Martín">
+      </iframe>
+      -->
+      <div class="video-ph">
+        <div class="play-ring">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--blue)">
+            <path d="M5 3l14 9-14 9V3z"/>
+          </svg>
+        </div>
+        <p>Inserta tu enlace de YouTube o Vimeo aquí</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       PORTFOLIO
+       ── EDIT: Para cada tarjeta:
+          1. Descomenta <img> con tu imagen y elimina .port-img-ph
+          2. Edita título, tags y descripción
+          3. Cambia la categoría (.port-cat) si es necesario
+  ================================================================ -->
+  <section id="portfolio">
+    <div class="port-head">
+      <p class="sec-label rv">Portfolio</p>
+      <h2 class="sec-title rv rv-d1">Selected Works</h2>
+      <p class="sec-sub rv rv-d2">Proyectos de 3D, VFX, entornos, realidad virtual y producción audiovisual.</p>
+    </div>
+
+    <div class="port-filter rv rv-d2">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="3d">3D Environments</button>
+      <button class="filter-btn" data-filter="unreal">Unreal Engine</button>
+      <button class="filter-btn" data-filter="vfx">CGI + VFX</button>
+      <button class="filter-btn" data-filter="vr">Virtual Reality</button>
+      <button class="filter-btn" data-filter="motion">Motion Graphics</button>
+      <button class="filter-btn" data-filter="video">Videoclips</button>
+    </div>
+
+    <div class="port-grid" id="port-grid">
+
+      <!-- ── CARD 1: Entorno 3D ── -->
+      <div class="port-card rv" data-cat="3d">
+        <div class="port-img">
+          <!-- <img src="proyecto-entorno-3d.jpg" alt="Sci-Fi Environment"> -->
+          <div class="port-img-ph">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+            </svg>
+            Imagen del proyecto
+          </div>
+          <span class="port-cat">3D Environment</span>
+        </div>
+        <div class="port-body">
+          <div class="port-tags">
+            <span class="tag">Blender</span>
+            <span class="tag">Cycles</span>
+            <span class="tag">Substance</span>
+          </div>
+          <h3 class="port-title">Sci-Fi Interior Environment</h3>
+          <p class="port-desc">Entorno interior futurista con iluminación volumétrica, materiales PBR y postproceso cinematográfico. Modelado y texturizado completo en Blender y Substance Painter.</p>
+        </div>
+      </div>
+
+      <!-- ── CARD 2: Unreal Engine ── -->
+      <div class="port-card rv rv-d1" data-cat="unreal">
+        <div class="port-img">
+          <!-- <img src="proyecto-unreal.jpg" alt="Unreal Environment"> -->
+          <div class="port-img-ph">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+            </svg>
+            Imagen del proyecto
+          </div>
+          <span class="port-cat">Unreal Engine</span>
+        </div>
+        <div class="port-body">
+          <div class="port-tags">
+            <span class="tag">Unreal Engine 5</span>
+            <span class="tag">Lumen</span>
+            <span class="tag">Nanite</span>
+          </div>
+          <h3 class="port-title">Real-Time Landscape · UE5</h3>
+          <p class="port-desc">Paisaje natural en tiempo real con Lumen GI, Nanite geometry, vegetación procedural y iluminación dinámica. Optimizado para experiencia interactiva.</p>
+        </div>
+      </div>
+
+      <!-- ── CARD 3: CGI + VFX ── -->
+      <div class="port-card rv rv-d2" data-cat="vfx">
+        <div class="port-img">
+          <!-- <img src="proyecto-vfx.jpg" alt="VFX Simulation"> -->
+          <div class="port-img-ph">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+            </svg>
+            Imagen del proyecto
+          </div>
+          <span class="port-cat">CGI + VFX</span>
+        </div>
+        <div class="port-body">
+          <div class="port-tags">
+            <span class="tag">Houdini</span>
+            <span class="tag">Nuke</span>
+            <span class="tag">After Effects</span>
+          </div>
+          <h3 class="port-title">Destruction VFX Simulation</h3>
+          <p class="port-desc">Simulación de destrucción procedural con Houdini, integración en plato real con Nuke y color grading cinematográfico. Composición multicapa fotorrealista.</p>
+        </div>
+      </div>
+
+      <!-- ── CARD 4: VR ── -->
+      <div class="port-card rv rv-d3" data-cat="vr">
+        <div class="port-img">
+          <!-- <img src="proyecto-vr.jpg" alt="VR Experience"> -->
+          <div class="port-img-ph">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+            </svg>
+            Imagen del proyecto
+          </div>
+          <span class="port-cat">Virtual Reality</span>
+        </div>
+        <div class="port-body">
+          <div class="port-tags">
+            <span class="tag">Unreal Engine</span>
+            <span class="tag">VR</span>
+            <span class="tag">Blender</span>
+          </div>
+          <h3 class="port-title">Inmersive VR Experience</h3>
+          <p class="port-desc">Experiencia de realidad virtual interactiva desarrollada durante mi etapa en VRAR Factory. Entorno optimizado para Meta Quest con animaciones y física en tiempo real.</p>
+        </div>
+      </div>
+
+      <!-- ── CARD 5: Motion Graphics ── -->
+      <div class="port-card rv rv-d4" data-cat="motion">
+        <div class="port-img">
+          <!-- <img src="proyecto-motion.jpg" alt="Motion Graphics"> -->
+          <div class="port-img-ph">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+            </svg>
+            Imagen del proyecto
+          </div>
+          <span class="port-cat">Motion Graphics</span>
+        </div>
+        <div class="port-body">
+          <div class="port-tags">
+            <span class="tag">After Effects</span>
+            <span class="tag">Blender</span>
+            <span class="tag">Premiere</span>
+          </div>
+          <h3 class="port-title">Spot Publicitario · Motion 3D</h3>
+          <p class="port-desc">Motion graphics para spot publicitario combinando animación 3D en Blender con composición dinámica en After Effects. Estética cinematográfica y paleta cromática de marca.</p>
+        </div>
+      </div>
+
+      <!-- ── CARD 6: Videoclip ── -->
+      <div class="port-card rv rv-d5" data-cat="video">
+        <div class="port-img">
+          <!-- <img src="proyecto-videoclip.jpg" alt="Videoclip"> -->
+          <div class="port-img-ph">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+            </svg>
+            Imagen del proyecto
+          </div>
+          <span class="port-cat">Videoclip</span>
+        </div>
+        <div class="port-body">
+          <div class="port-tags">
+            <span class="tag">Dirección</span>
+            <span class="tag">Edición</span>
+            <span class="tag">VFX</span>
+          </div>
+          <h3 class="port-title">Producción Videoclip Musical</h3>
+          <p class="port-desc">Dirección de fotografía, iluminación y edición para artistas musicales. Más de 100 producciones para plataformas digitales, con VFX integrados en postproducción.</p>
+        </div>
+      </div>
+
+    </div><!-- /port-grid -->
+  </section>
+
+  <!-- ================================================================
+       EXPERIENCE
+  ================================================================ -->
+  <section id="experience">
+    <p class="sec-label rv">Trayectoria</p>
+    <h2 class="sec-title rv rv-d1">Experiencia</h2>
+
+    <div class="exp-wrap">
+
+      <div class="exp-item rv rv-d2">
+        <div class="exp-meta">
+          <p class="exp-period">Mar 2026 — Jun 2026</p>
+          <p class="exp-co">VRAR Factory · Granada</p>
+        </div>
+        <div>
+          <p class="exp-role">3D Artist</p>
+          <p class="exp-desc">
+            Creación de entornos 3D y experiencias para realidad virtual. Desarrollo de assets optimizados para XR, integración en Unreal Engine y colaboración con el equipo de desarrollo de aplicaciones VR/AR para clientes.
+          </p>
+          <div class="exp-chips">
+            <span class="chip">Blender</span>
+            <span class="chip">Unreal Engine</span>
+            <span class="chip">VR/AR</span>
+            <span class="chip">Environment Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item rv rv-d3">
+        <div class="exp-meta">
+          <p class="exp-period">2020 — Actualidad</p>
+          <p class="exp-co">Freelance · España</p>
+        </div>
+        <div>
+          <p class="exp-role">Cámara · Editor · Iluminador</p>
+          <p class="exp-desc">
+            Más de 100 videoclips y proyectos audiovisuales para artistas musicales, marcas y agencias. Trabajo integral desde la preproducción hasta la postproducción: dirección de fotografía, iluminación de set, edición y VFX. Clientes en Granada, Málaga y Madrid.
+          </p>
+          <div class="exp-chips">
+            <span class="chip">Dirección de Fotografía</span>
+            <span class="chip">Edición</span>
+            <span class="chip">VFX</span>
+            <span class="chip">Premiere Pro</span>
+            <span class="chip">After Effects</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item rv rv-d4">
+        <div class="exp-meta">
+          <p class="exp-period">Jun 2022 — Jul 2022</p>
+          <p class="exp-co">Cinestress · Málaga</p>
+        </div>
+        <div>
+          <p class="exp-role">Creador de Contenido</p>
+          <p class="exp-desc">
+            Producción de contenido audiovisual para la productora Cinestress. Participación en rodajes, trabajo de cámara, iluminación y postproducción de piezas para plataformas digitales y redes sociales.
+          </p>
+          <div class="exp-chips">
+            <span class="chip">Producción Audiovisual</span>
+            <span class="chip">Cámara</span>
+            <span class="chip">Postproducción</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       EDUCATION
+  ================================================================ -->
+  <section id="education">
+    <p class="sec-label rv">Formación</p>
+    <h2 class="sec-title rv rv-d1">Educación</h2>
+
+    <div class="edu-grid">
+
+      <div class="edu-card rv rv-d2">
+        <div class="edu-icon">🎮</div>
+        <p class="edu-degree">Grado Superior</p>
+        <p class="edu-program">Modelado, Texturizado, Animación 3D y Videojuegos</p>
+        <p class="edu-school">Curva Polar · Granada</p>
+      </div>
+
+      <div class="edu-card rv rv-d3">
+        <div class="edu-icon">📷</div>
+        <p class="edu-degree">Grado Superior</p>
+        <p class="edu-program">Iluminación, Captación y Tratamiento de la Imagen</p>
+        <p class="edu-school">IES Néstor Almendros · Sevilla</p>
+      </div>
+
+      <div class="edu-card rv rv-d4">
+        <div class="edu-icon">🎬</div>
+        <p class="edu-degree">Máster</p>
+        <p class="edu-program">Montaje y Postproducción Audiovisual</p>
+        <p class="edu-school">School Training · Málaga</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SKILLS
+       ── EDIT: Ajusta el data-pct de cada skill (0–100)
+  ================================================================ -->
+  <section id="skills">
+    <p class="sec-label rv">Habilidades</p>
+    <h2 class="sec-title rv rv-d1">Skills & Software</h2>
+    <p class="sec-sub rv rv-d2">Herramientas y disciplinas en las que trabajo a diario.</p>
+
+    <div class="skills-grid" id="skills-grid">
+
+      <div class="skill-row rv">
+        <div class="skill-head">
+          <span class="skill-name">Blender</span>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="90"></div></div>
+      </div>
+
+      <div class="skill-row rv rv-d1">
+        <div class="skill-head">
+          <span class="skill-name">Unreal Engine</span>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="80"></div></div>
+      </div>
+
+      <div class="skill-row rv rv-d2">
+        <div class="skill-head">
+          <span class="skill-name">Substance Painter</span>
+          <span class="skill-pct">85%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="85"></div></div>
+      </div>
+
+      <div class="skill-row rv rv-d3">
+        <div class="skill-head">
+          <span class="skill-name">Houdini</span>
+          <span class="skill-pct">65%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="65"></div></div>
+      </div>
+
+      <div class="skill-row rv rv-d4">
+        <div class="skill-head">
+          <span class="skill-name">Nuke</span>
+          <span class="skill-pct">70%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="70"></div></div>
+      </div>
+
+      <div class="skill-row rv rv-d5">
+        <div class="skill-head">
+          <span class="skill-name">Maya</span>
+          <span class="skill-pct">60%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="60"></div></div>
+      </div>
+
+      <div class="skill-row rv">
+        <div class="skill-head">
+          <span class="skill-name">Environment Design</span>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="90"></div></div>
+      </div>
+
+      <div class="skill-row rv rv-d1">
+        <div class="skill-head">
+          <span class="skill-name">CGI + VFX</span>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="80"></div></div>
+      </div>
+
+      <div class="skill-row rv rv-d2">
+        <div class="skill-head">
+          <span class="skill-name">VR Animation</span>
+          <span class="skill-pct">75%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="75"></div></div>
+      </div>
+
+      <div class="skill-row rv rv-d3">
+        <div class="skill-head">
+          <span class="skill-name">Video Editing</span>
+          <span class="skill-pct">95%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="95"></div></div>
+      </div>
+
+      <div class="skill-row rv rv-d4">
+        <div class="skill-head">
+          <span class="skill-name">After Effects</span>
+          <span class="skill-pct">88%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="88"></div></div>
+      </div>
+
+      <div class="skill-row rv rv-d5">
+        <div class="skill-head">
+          <span class="skill-name">Postproducción</span>
+          <span class="skill-pct">92%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-pct="92"></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       CONTACT
+       ── EDIT: Rellena los href de las redes sociales
+  ================================================================ -->
+  <section id="contact">
+    <p class="sec-label rv">Contacto</p>
+    <h2 class="sec-title rv rv-d1">Hablemos.</h2>
+
+    <div class="contact-inner">
+
+      <div>
+        <div class="contact-info">
+          <h3 class="rv rv-d2">¿Tienes un proyecto<br>en mente?</h3>
+          <p class="rv rv-d3">
+            Estoy disponible para proyectos freelance, colaboraciones y posiciones a tiempo completo en estudios de videojuegos, VFX, CGI y realidad virtual. No dudes en escribirme.
+          </p>
+        </div>
+
+        <div class="contact-items">
+          <a href="mailto:chipyxprods@gmail.com" class="contact-item rv rv-d3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M2 7l10 6 10-6"/>
+            </svg>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-text">chipyxprods@gmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+34601226930" class="contact-item rv rv-d4">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            <div>
+              <div class="contact-item-label">Teléfono</div>
+              <div class="contact-item-text">+34 601 226 930</div>
+            </div>
+          </a>
+          <div class="contact-item rv rv-d5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <div>
+              <div class="contact-item-label">Ubicación</div>
+              <div class="contact-item-text">Granada, España</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cta rv rv-d5" style="margin-top:2rem;">
+          <a href="cv-andres-gonzalez.pdf" download class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Descargar CV (PDF)
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="sec-label rv" style="margin-bottom:1.5rem;">Redes sociales</p>
+        <div class="social-grid">
+
+          <!-- ── EDIT: Cambia href="#" por tus URLs reales ── -->
+          <a href="#" target="_blank" rel="noopener" class="social-card rv rv-d2">
+            <div class="social-ico">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="social-name">LinkedIn</div>
+              <div class="social-handle">Añade tu perfil</div>
+            </div>
+          </a>
+
+          <a href="#" target="_blank" rel="noopener" class="social-card rv rv-d3">
+            <div class="social-ico">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 002.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 00-2.164-1.333H9.419L21.598 22.25l1.92-3.325c.378-.637.482-.919.482-1.177zM13.104 9.133L7.56 18.826h11.085l-5.54-9.693z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="social-name">ArtStation</div>
+              <div class="social-handle">Añade tu perfil</div>
+            </div>
+          </a>
+
+          <a href="#" target="_blank" rel="noopener" class="social-card rv rv-d4">
+            <div class="social-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="social-name">Instagram</div>
+              <div class="social-handle">Añade tu @</div>
+            </div>
+          </a>
+
+          <a href="#" target="_blank" rel="noopener" class="social-card rv rv-d5">
+            <div class="social-ico">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.28 8.28 0 004.84 1.55V6.78a4.87 4.87 0 01-1.07-.09z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="social-name">Vimeo / YouTube</div>
+              <div class="social-handle">Añade tu canal</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer>
+    <span>© 2024 <span class="grad-text">Andrés González Martín</span>. All rights reserved.</span>
+    <span>3D Artist · Environment · VFX · Audiovisual</span>
+  </footer>
+
+  <!-- ================================================================
+       JAVASCRIPT
+  ================================================================ -->
+  <script>
+    /* ── Custom cursor ───────────────────────────────────────────── */
+    const dot  = document.getElementById('cur-dot');
+    const ring = document.getElementById('cur-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    });
+    (function tickRing() {
+      rx += (mx - rx) * 0.13; ry += (my - ry) * 0.13;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(tickRing);
+    })();
+    document.querySelectorAll('a,button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        dot.style.width = '16px'; dot.style.height = '16px';
+        dot.style.background = 'var(--violet)';
+        ring.style.width = '44px'; ring.style.height = '44px';
+      });
+      el.addEventListener('mouseleave', () => {
+        dot.style.width = ''; dot.style.height = '';
+        dot.style.background = '';
+        ring.style.width = ''; ring.style.height = '';
+      });
+    });
+
+    /* ── Navbar scroll ───────────────────────────────────────────── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ── Mobile menu ─────────────────────────────────────────────── */
+    const burger   = document.getElementById('burger');
+    const mobileN  = document.getElementById('mobile-nav');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      mobileN.classList.toggle('open');
+    });
+    function closeMob() {
+      burger.classList.remove('open');
+      mobileN.classList.remove('open');
+    }
+
+    /* ── Scroll reveal ───────────────────────────────────────────── */
+    const rvEls = document.querySelectorAll('.rv');
+    const rvObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    rvEls.forEach(el => rvObs.observe(el));
+
+    /* Hero elements in immediately */
+    document.querySelectorAll('#hero .rv').forEach((el, i) => {
+      setTimeout(() => el.classList.add('in'), 200 + i * 130);
+    });
+
+    /* ── Skill bars ──────────────────────────────────────────────── */
+    const fillObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const fill = e.target;
+          fill.style.width = fill.dataset.pct + '%';
+          fillObs.unobserve(fill);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.skill-fill').forEach(f => fillObs.observe(f));
+
+    /* ── Typing effect (hero) ────────────────────────────────────── */
+    const titles = [
+      '3D Artist',
+      'Environment Artist',
+      'VFX Artist',
+      'Audiovisual Creator',
+    ];
+    const typedEl = document.getElementById('typed-out');
+    let ti = 0, ci = 0, deleting = false, delay = 120;
+
+    function typeLoop() {
+      const cur = titles[ti];
+      typedEl.innerHTML = cur.slice(0, ci) + '<span class="typed-cursor">|</span>';
+      if (!deleting) {
+        ci++;
+        if (ci > cur.length) { deleting = true; delay = 1800; }
+        else { delay = 90; }
+      } else {
+        ci--;
+        if (ci < 0) { deleting = false; ci = 0; ti = (ti + 1) % titles.length; delay = 400; }
+        else { delay = 50; }
+      }
+      setTimeout(typeLoop, delay);
+    }
+    setTimeout(typeLoop, 1200);
+
+    /* ── HUD frame counter ───────────────────────────────────────── */
+    let frame = 0;
+    const hudTime = document.getElementById('hud-time');
+    setInterval(() => {
+      frame++;
+      hudTime.textContent = 'FRAME ' + String(frame).padStart(4, '0');
+    }, 1000 / 24);
+
+    /* ── Portfolio filter ────────────────────────────────────────── */
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const f = this.dataset.filter;
+        document.querySelectorAll('.port-card').forEach(card => {
+          const show = f === 'all' || card.dataset.cat === f;
+          card.style.display = show ? '' : 'none';
+          if (show) { card.classList.remove('in'); setTimeout(() => card.classList.add('in'), 50); }
+        });
+      });
+    });
+
+    /* ── Particles (hero canvas) ─────────────────────────────────── */
+    (function() {
+      const cv  = document.getElementById('hero-canvas');
+      const ctx = cv.getContext('2d');
+      let pts = [];
+      const N = 70;
+
+      function resize() { cv.width = cv.offsetWidth; cv.height = cv.offsetHeight; }
+      window.addEventListener('resize', resize); resize();
+
+      for (let i = 0; i < N; i++) pts.push({
+        x: Math.random() * cv.width,
+        y: Math.random() * cv.height,
+        r: Math.random() * 1.2 + 0.3,
+        vx: (Math.random() - .5) * .25,
+        vy: (Math.random() - .5) * .25,
+        a: Math.random() * .4 + .1
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        pts.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(37,99,235,${p.a})`;
+          ctx.fill();
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > cv.width)  p.vx *= -1;
+          if (p.y < 0 || p.y > cv.height) p.vy *= -1;
+        });
+        for (let i = 0; i < pts.length; i++)
+          for (let j = i+1; j < pts.length; j++) {
+            const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+            const d  = Math.sqrt(dx*dx + dy*dy);
+            if (d < 110) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(37,99,235,${.05*(1-d/110)})`;
+              ctx.lineWidth = .5;
+              ctx.moveTo(pts[i].x, pts[i].y);
+              ctx.lineTo(pts[j].x, pts[j].y);
+              ctx.stroke();
+            }
+          }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    /* ── Reduced motion ──────────────────────────────────────────── */
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+      document.querySelectorAll('.skill-fill').forEach(f => f.style.width = f.dataset.pct + '%');
+    }
+  </script>
+
+</body>
+</html>
